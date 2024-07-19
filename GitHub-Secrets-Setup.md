@@ -8,16 +8,16 @@
 ```markdown
 # GitHub Secrets Setup
 
-## 1. Add PostgreSQL Credentials to GitHub Secrets
+## Add PostgreSQL Credentials to GitHub Secrets to the Repository
 
-Navigate to **Settings** > **Secrets** > **Actions**.
+Navigate to Settings > Secrets> Actions.
 
-### Add Secrets
+# Add Secrets
 
-- **POSTGRES_PROD_USER**: `prod_user`
-- **POSTGRES_PROD_PASSWORD**: `prod_password`
-- **POSTGRES_DEV_USER**: `dev_user`
-- **POSTGRES_DEV_PASSWORD**: `dev_password`
-- **POSTGRES_PROD_DB_NAME**: `prod_db`
-
+- POSTGRES_PROD_USER: "prod_user"
+- POSTGRES_PROD_PASSWORD*: "password used"
+- POSTGRES_DEV_USER: "dev_user"
+- POSTGRES_DEV_PASSWORD: "password used"
+- POSTGRES_PROD_DB_NAME: "prod_db"
+- POSTGRES_DEV_DB_NAME: "dev_db"
 
