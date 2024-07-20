@@ -55,6 +55,7 @@ http://nginx.org/packages/mainline/ubuntu `lsb_release -cs` nginx" \
 `sudo snap install certbot --classic`
 
 3. Ensured SSL Certificate to the three(3) DNS provided using this:
+
 `sudo certbot -d deployment.api-expressjs.boilerplate.hng.tech`
 
 `sudo certbot -d staging.api-expressjs.boilerplate.hng.tech`
