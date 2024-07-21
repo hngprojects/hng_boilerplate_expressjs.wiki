@@ -1,57 +1,119 @@
-sudo git clone <url> dev
+# Documentation for Local Development Testing and CI/CD Workflow
+## Steps
+Here are the steps that need to be carried out during local development and testing of the dev CI/CD:
 
-cd /var/www/aihomework/prod
+### Clone the Project Repository
+First, we need to clone our project repository in a directory/path accessible by everyone on the server for this server its  `/var/www/aihomework/dev`
 
-give permission to the prod directory for the runner to start (sudo chown $USER:$USER .
+Next:
+```
+cd /var/www/
+sudo mkdir aihomework
+cd /var/www/aihomework
+sudo git clone <project-url> dev
+cd /var/www/aihomework/dev
+```
 
-To install GitHub runner, navigate to the project repository and click on settings/actions then follow the script path to connect with your server
+### Install Dependencies
+Navigate to the project repository and install the necessary dependencies.
 
-On installation of Nginx, cd /etc/nginx vi nginx.conf and uncomment the sites enabled line
-
-Prevent Direct Push to main or Dev from other teammates or contributors: This is done on the repository settings/branches edit
-
-Right after nodejs installation
-
-node -v
-npm -v
-
-install, <sudo npm install -g yarn pnpm>
+```
+cd /var/www/aihomework/dev
+sudo npm install -g yarn pnpm
 yarn -v
 sudo yarn install
-sudo yarn start (dev)
+sudo yarn start # (execution only needed for testing on dev)
 sudo yarn build
-sudo yarn prod
+```
+On successful installation of the above commands, your application should be up and running and exposed to the default port 8080 using the server's IP address. (e.g., http://ipaddress:8080).
 
-Jest for nodejs unit code test/testing
+Moving on, we will proceed to write the dev.yml CI/CD workflow, and also create our aihomeworkprod.service file, startappprod.sh file which will be created under the `server-script` directory in our hng_boilerplate_expressjs root directory.
 
-sudo git clone <url> dev
+```
+aihomeworkprod.service
 
-clone the src repo where anybody can access it, cd /var/www/aihomework/dev
+Copy code
+[Unit]
+Description=AIHomework-Prod
+After=network.target
 
-check and confirm if the runner is running whenever your GitHub action workflow is not triggering
+[Service]
+WorkingDirectory=/var/www/aihomework/prod
+ExecStart=/bin/bash /var/www/aihomework/prod/server-script/startappprod.sh
+#Restart=on-failure
+#RestartSec=20s
+StartLimitInterval=0
 
-For the server script, change the startappdev to startappprd.sh and some other content in the server script
+[Install]
+WantedBy=multi-user.target
 
-granting sudo permission on GitHub action runner without asking sudo password
+```
+### startappprod.sh
 
-sudo visudo
+```
+#!/bin/bash
 
-dmex ALL=(ALL) NOPASSWD: ALL
+cd /var/www/aihomework/prod/
+/usr/bin/yarn prod
+```
+
+Create and Configure GitHub Actions Workflow for `dev.yml ` on Push to Dev Branch
+The below `dev.yml` CI/CD workflow should be written on the dev branch and configured to trigger on push to the dev branch.
+
+dev.yml
+```
+name: Build, Test, and Deploy for Dev Branch
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  build:
+    runs-on: self-hosted
+    defaults:
+      run:
+        working-directory: /var/www/aihomework/dev
+
+    steps:
+      - name: Pull from github
+        id: pull
+        run: |
+          git pull origin dev
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Run Test
+        run: yarn test --passWithNoTests
+
+      - name: Build the dist
+        run: yarn build
+
+      - name: Setup service file
+        run: sudo cp server-script/aihomeworkdev.service /etc/systemd/system
+
+      - name: Start the app
+        run: |
+          sudo systemctl daemon-reload
+          sudo systemctl restart aihomeworkdev
+```
 
 
-nginx site available configuration
+### Collaborative Development Guidelines
+Effective collaboration requires adherence to the following best practices:
 
-server {
-    listen 80;
-    server _name <dns url>
-    location / {
-        proxy_pass http://localhost:8080;
-       }
-}
+Synchronize code merges by ensuring the next team member to push a new code change is working with the most recent codebase. Always perform a git pull to update your local repository with remote changes before pushing any local commits.
+### Challenges Faced
+During the course of this project, we encountered several challenges:
+
+Frequent new commit merges from the backend team necessitated ongoing updates to the package.json file to ensure successful execution of our CI/CD workflows for both development and production on GitHub Actions.
+### Conclusion
+Following the outlined installation steps and procedures has facilitated the smooth and efficient deployment of this project, ensuring a robust CI/CD workflow.
 
 
-Encrypting nginx https connection
 
-sudo snap install certbot --classic
 
-sudo certbot -d <dns url>
+
+
