@@ -65,6 +65,20 @@ sudo apt-get install -y erlang-base \
 ## Install rabbitmq-server and its dependencies
 sudo apt-get install rabbitmq-server -y --fix-missing
 ```
+
+## Create RabbitMQ User
+Add a New User
+```bash
+sudo rabbitmqctl add_user myuser mypassword
+```
+Set User Tags
+```bash
+sudo rabbitmqctl set_user_tags myuser administrator
+```
+Set Permissions for the User
+```bash
+sudo rabbitmqctl set_permissions -p / myuser ".*" ".*" ".*"
+```
 ## Managing the Service
 To start and stop the server, use the systemctl tool. The service name is rabbitmq-server:
 ```bash
@@ -77,4 +91,3 @@ sudo systemctl start rabbitmq-server
 # check on service status as observed by service manager
 sudo systemctl status rabbitmq-server
 ```
-
