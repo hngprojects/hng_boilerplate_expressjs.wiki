@@ -114,7 +114,7 @@ jobs:
           sudo systemctl restart aihomeworkprod
 ```
 
-On execution of the above prod server-scrip and prod.yml workflow setup, an open request has to be created for a deployment merge request to the main branch.
+On execution of the above production `server-script` and `prod.yml` workflow setup, an open request has to be created for a deployment merge request to the main branch.
 
 ## Additional NB: 
 When working with team Collaboration, it's important to follow these guidelines below:
