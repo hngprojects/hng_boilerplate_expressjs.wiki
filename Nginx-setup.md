@@ -43,7 +43,7 @@
 # Nginx Configuration 
 1. cd into the `etc/nginx/sites-available` directory 
 
-2. Configured the server to listen on port 8080 
+2. Configured the server to listen on port 8000 
 
 # Mapping the DNS
 1. Installed snap using:
