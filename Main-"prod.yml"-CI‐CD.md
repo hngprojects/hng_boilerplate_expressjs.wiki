@@ -28,7 +28,7 @@ cd /var/www/aihomework/dev
 **Navigate to the project repository and install the necessary dependencies.**
 ```sh
 cd /var/www/aihomework/dev
-sudo npm install -g yarn pnpm
+sudo yarn global add pnpm
 yarn -v
 sudo yarn install
 sudo yarn start (execution only needed for testing on dev)
@@ -72,7 +72,7 @@ WantedBy=multi-user.target
 #!/bin/bash
 
 cd /var/www/aihomework/prod/
-/usr/bin/yarn prod
+/usr/bin/yarn start
 ```
 ## Create and configure your GitHub Actions Workflow for `prod.yml` on push to Dev Branch
 
